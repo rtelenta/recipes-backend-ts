@@ -13,8 +13,7 @@ export class ChatService {
     });
   }
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  streamChat(messages: ModelMessage[]): any {
+  streamChat(messages: ModelMessage[]): ReturnType<typeof streamText> {
     try {
       return streamText({
         model: this.groq('llama-3.3-70b-versatile'),
@@ -22,7 +21,7 @@ export class ChatService {
       });
     } catch (err) {
       throw new BadGatewayException(
-        `OpenAI request failed: ${(err as Error).message}`,
+        `AI request failed: ${(err as Error).message}`,
       );
     }
   }

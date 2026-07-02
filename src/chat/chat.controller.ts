@@ -1,5 +1,6 @@
 import { Body, Controller, Post, Res } from '@nestjs/common';
 import { ServerResponse } from 'http';
+import { pipeUIMessageStreamToResponse, toUIMessageStream } from 'ai';
 import { ChatService } from './chat.service';
 import { ChatRequestDto } from './dto/chat-request.dto';
 
@@ -8,8 +9,12 @@ export class ChatController {
   constructor(private readonly chatService: ChatService) {}
 
   @Post()
-  async chat(@Body() dto: ChatRequestDto, @Res() res: ServerResponse) {
-    const result = await this.chatService.streamChat(dto.messages);
-    result.pipeUIMessageStreamToResponse(res);
+  chat(@Body() dto: ChatRequestDto, @Res() res: ServerResponse) {
+    const result = this.chatService.streamChat(dto.messages);
+
+    pipeUIMessageStreamToResponse({
+      response: res,
+      stream: toUIMessageStream({ stream: result.stream }),
+    });
   }
 }
