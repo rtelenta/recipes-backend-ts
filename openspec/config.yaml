@@ -1,0 +1,24 @@
+schema: spec-driven
+
+context: |
+  Domain: Recipe chatbot backend
+  Tech stack: TypeScript, NestJS (v11), Express platform, OpenAI SDK
+  Chat endpoints must be compatible with the Vercel AI SDK (e.g. streaming
+  response format/protocol expected by the AI SDK's UI hooks such as
+  useChat/useCompletion)
+  Architecture: Layered Architecture
+    - Controllers: handle HTTP routing, request/response DTOs, no business logic
+    - Services: contain business logic, orchestrate between controllers and data access
+    - Modules: wire controllers/services/providers together per feature
+    - Repositories/Providers: handle data access and external integrations
+  Dependencies flow strictly downward: Controller -> Service -> Repository/Provider
+  Do not write or modify automated tests (unit, integration, or e2e) as part of changes
+
+rules:
+  proposal:
+    - Do not include testing strategy or test plans in proposals
+  design:
+    - Describe how new code fits into the Controller -> Service -> Repository layering
+    - Note which module(s) are affected or newly created
+  tasks:
+    - Do not include tasks for writing, updating, or running tests
