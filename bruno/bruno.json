@@ -1,0 +1,6 @@
+{
+  "version": "1",
+  "name": "recipes-chatbot-backend",
+  "type": "collection",
+  "ignore": []
+}
