@@ -1,4 +1,4 @@
-import { BadGatewayException, Injectable } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { createGroq } from '@ai-sdk/groq';
 import { streamText, ModelMessage } from 'ai';
@@ -14,15 +14,9 @@ export class ChatService {
   }
 
   streamChat(messages: ModelMessage[]): ReturnType<typeof streamText> {
-    try {
-      return streamText({
-        model: this.groq('llama-3.3-70b-versatile'),
-        messages,
-      });
-    } catch (err) {
-      throw new BadGatewayException(
-        `AI request failed: ${(err as Error).message}`,
-      );
-    }
+    return streamText({
+      model: this.groq('llama-3.3-70b-versatile'),
+      messages,
+    });
   }
 }
